@@ -1320,32 +1320,55 @@ footer {
 }
 
 .contact-chip {
+  height: 100%;
   display: flex;
   align-items: center;
   gap: 0.85rem;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  padding: 1.05rem 1.15rem;
   text-decoration: none;
-  transition: border-color 0.2s, transform 0.2s;
+  transition:
+    border-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 a.contact-chip:hover {
   border-color: var(--green);
-  transform: translateX(3px);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
 }
 
-.contact-chip i {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+.contact-chip > i:first-child {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   background: var(--green-soft);
   color: var(--green-dark);
   display: grid;
   place-items: center;
-  font-size: 1.05rem;
+  font-size: 1.12rem;
   flex-shrink: 0;
+}
+
+.contact-chip-whatsapp {
+  border-color: rgba(5, 150, 105, 0.28);
+}
+
+.contact-chip .chip-arrow {
+  margin-left: auto;
+  font-size: 0.92rem;
+  color: #94a3b8;
+  transition:
+    color 0.2s,
+    transform 0.2s;
+}
+
+a.contact-chip:hover .chip-arrow {
+  color: var(--green);
+  transform: translate(2px, -2px);
 }
 
 .contact-chip small {

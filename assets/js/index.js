@@ -219,34 +219,36 @@
   const form = $('#contactForm');
   const formMsg = $('#formMsg');
 
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
+  if (form && formMsg) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
 
-    if (!form.checkValidity()) {
-      formMsg.className = 'text-danger';
-      formMsg.textContent = 'Please fill in your name, a valid email and a message.';
-      return;
-    }
+      if (!form.checkValidity()) {
+        formMsg.className = 'text-danger';
+        formMsg.textContent = 'Please fill in your name, a valid email and a message.';
+        return;
+      }
 
-    formMsg.className = 'text-muted';
-    formMsg.textContent = 'Sending...';
+      formMsg.className = 'text-muted';
+      formMsg.textContent = 'Sending...';
 
-    try {
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' },
-      });
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
 
-      if (!response.ok) throw new Error('Request failed');
+        if (!response.ok) throw new Error('Request failed');
 
-      form.reset();
-      formMsg.className = 'text-success';
-      formMsg.textContent = 'Thanks! Your message has been sent.';
-    } catch (_) {
-      formMsg.className = 'text-danger';
-      formMsg.innerHTML =
-        'Could not send. Email me directly at <a href="mailto:contact.mhmitun@gmail.com">contact.mhmitun@gmail.com</a>.';
-    }
-  });
+        form.reset();
+        formMsg.className = 'text-success';
+        formMsg.textContent = 'Thanks! Your message has been sent.';
+      } catch (_) {
+        formMsg.className = 'text-danger';
+        formMsg.innerHTML =
+          'Could not send. Email me directly at <a href="mailto:contact.mhmitun@gmail.com">contact.mhmitun@gmail.com</a>.';
+      }
+    });
+  }
 })();
