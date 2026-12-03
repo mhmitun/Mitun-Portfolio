@@ -40,7 +40,7 @@
   });
 
   /* Close mobile menu after clicking a link */
-  navLinks.forEach((link) => {
+  $$('#menu a').forEach((link) => {
     link.addEventListener('click', () => {
       const menu = $('#menu');
       if (menu.classList.contains('show')) {
@@ -102,12 +102,14 @@
         if (target.id === 'counters') {
           $$('[data-count]', target).forEach((counter) => {
             const endValue = +counter.dataset.count;
+            const suffix = counter.dataset.suffix || '';
             const duration = reduceMotion ? 0 : 1400;
             const startTime = performance.now();
 
             (function step(now) {
               const progress = duration ? Math.min((now - startTime) / duration, 1) : 1;
-              counter.textContent = Math.round(endValue * (1 - Math.pow(1 - progress, 3)));
+              const currentValue = Math.round(endValue * (1 - Math.pow(1 - progress, 3)));
+              counter.textContent = `${currentValue}${suffix}`;
               if (progress < 1) {
                 requestAnimationFrame(step);
               }
@@ -137,16 +139,30 @@
       let visibleIndex = 0;
 
       portfolioItems.forEach((item) => {
+        const card = $('.work', item);
         const matches = filter === 'all' || item.dataset.cat === filter;
-        item.classList.remove('is-animating');
-        item.style.animationDelay = '';
+
+        if (card) {
+          card.classList.remove('is-animating');
+          card.style.animationDelay = '';
+        }
 
         if (matches) {
           item.style.display = '';
-          if (!reduceMotion) {
-            void item.offsetWidth;
-            item.style.animationDelay = `${visibleIndex * 60}ms`;
-            item.classList.add('is-animating');
+          item.classList.add('aos-animate');
+
+          if (!reduceMotion && card) {
+            void card.offsetWidth;
+            card.style.animationDelay = `${visibleIndex * 65}ms`;
+            card.classList.add('is-animating');
+            card.addEventListener(
+              'animationend',
+              () => {
+                card.classList.remove('is-animating');
+                card.style.animationDelay = '';
+              },
+              { once: true }
+            );
           }
           visibleIndex += 1;
         } else {
@@ -162,6 +178,40 @@
       selector: '.glightbox',
       touchNavigation: true,
       loop: true,
+    });
+  }
+
+  /* Reviews Owl Carousel */
+  if (window.jQuery && typeof window.jQuery.fn.owlCarousel === 'function') {
+    window.jQuery('#reviewsCarousel').owlCarousel({
+      loop: true,
+      margin: 24,
+      dots: true,
+      nav: true,
+      navText: [
+        '<i class="bi bi-arrow-left" aria-hidden="true"></i>',
+        '<i class="bi bi-arrow-right" aria-hidden="true"></i>',
+      ],
+      autoplay: !reduceMotion,
+      autoplayTimeout: 4500,
+      autoplayHoverPause: true,
+      smartSpeed: 650,
+      responsive: {
+        0: { items: 1 },
+        768: { items: 2 },
+        992: { items: 3 },
+      },
+    });
+  }
+
+  /* Scroll animations (run once per page load) */
+  if (typeof AOS !== 'undefined') {
+    AOS.init({
+      duration: 750,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 70,
+      disable: () => reduceMotion,
     });
   }
 
