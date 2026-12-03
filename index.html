@@ -1,248 +1,754 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MH Mitun | Digital Marketer, SEO, Meta Ads &amp; Lead Generation</title>
-<meta name="description" content="Portfolio of MH Mitun, a full-stack digital marketing professional from Bangladesh specializing in SEO, Meta Ads, lead generation and brand growth.">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      MH Mitun | Digital Marketer, SEO, Meta Ads &amp; Lead Generation
+    </title>
+    <meta
+      name="description"
+      content="Portfolio of MH Mitun, a full-stack digital marketing professional from Bangladesh specializing in SEO, Meta Ads, lead generation and brand growth."
+    />
+    <!-- Bootstrap 5, Bootstrap Icons, GLightbox, Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+  <body>
+    <!-- ============ NAVBAR ============ -->
+    <nav class="navbar navbar-expand-lg fixed-top site-nav" id="nav">
+      <div class="container">
+        <a class="navbar-brand p-0" href="#home" aria-label="MH Mitun home">
+          <span class="brand">M</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menu"
+          aria-controls="menu"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="menu">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About Me</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#services">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#portfolio">Portfolio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#testimonial">Testimonial</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
 
-<!-- Bootstrap 5, Bootstrap Icons, Google Font -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-<link rel="stylesheet" href="./assets/css/style.css">
+    <!-- ============ HERO ============ -->
+    <header class="hero" id="home">
+      <!-- Replace this inline illustration with your own image: <img class="hero-art" src="images/hero.jpg" alt=""> -->
+      <svg
+        class="hero-art"
+        viewBox="0 0 1200 700"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <rect width="1200" height="700" fill="#e9eef5" />
+        <g fill="#c9d6e6">
+          <rect x="140" y="70" width="26" height="90" />
+          <rect x="176" y="40" width="26" height="120" />
+          <rect x="212" y="85" width="26" height="75" />
+          <rect x="900" y="60" width="26" height="100" />
+          <rect x="936" y="30" width="26" height="130" />
+          <rect x="972" y="80" width="26" height="80" />
+        </g>
+        <rect x="330" y="395" width="540" height="14" rx="4" fill="#1e2b4a" />
+        <rect x="365" y="409" width="10" height="190" fill="#1e2b4a" />
+        <rect x="825" y="409" width="10" height="190" fill="#1e2b4a" />
+        <!-- person left -->
+        <circle cx="270" cy="240" r="38" fill="#7a4a34" />
+        <path d="M232 232c4-34 70-40 76-4-20-14-52-14-76 4z" fill="#1b1b1b" />
+        <path d="M225 290c10-24 70-24 80 0l12 120H213z" fill="#e0662f" />
+        <rect x="248" y="410" width="18" height="170" fill="#3b5ba8" />
+        <rect x="276" y="410" width="18" height="170" fill="#3b5ba8" />
+        <!-- person center -->
+        <circle cx="600" cy="210" r="38" fill="#f0c8a5" />
+        <path d="M560 200c6-44 82-44 84 6-20-18-56-22-84-6z" fill="#1a1a2e" />
+        <path d="M555 262c14-26 76-26 90 0l8 134H547z" fill="#2fa59d" />
+        <rect x="574" y="396" width="16" height="190" fill="#25354f" />
+        <rect x="606" y="396" width="16" height="190" fill="#25354f" />
+        <!-- person right -->
+        <circle cx="930" cy="250" r="36" fill="#b8764f" />
+        <path d="M894 244c2-34 70-34 72 0-18-12-52-12-72 0z" fill="#161616" />
+        <path d="M888 298c10-22 82-22 90 0l-8 112H896z" fill="#f2b138" />
+        <rect x="905" y="410" width="18" height="170" fill="#3b5ba8" />
+        <rect x="937" y="410" width="18" height="170" fill="#3b5ba8" />
+        <!-- plant -->
+        <path
+          d="M1090 600c-10-60-30-100-60-140 40 20 70 60 60 140z"
+          fill="#2f8f5b"
+        />
+        <path
+          d="M1090 600c10-70 40-110 80-140-10 50-30 100-80 140z"
+          fill="#3fae72"
+        />
+        <rect x="1060" y="595" width="60" height="55" rx="6" fill="#1e2b4a" />
+      </svg>
 
-</head>
-<body>
+      <div class="hero-content">
+        <p class="welcome">Welcome to My Portfolio</p>
+        <h1>
+          I am <span class="typed-text" id="typed" aria-live="polite"></span>
+        </h1>
+        <div class="social">
+          <a
+            href="https://facebook.com/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Facebook"
+          >
+            <i class="bi bi-facebook"></i>
+          </a>
+          <a
+            href="https://plus.google.com/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Google"
+          >
+            <i class="bi bi-google"></i>
+          </a>
+          <a
+            href="https://pinterest.com/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Pinterest"
+          >
+            <i class="bi bi-pinterest"></i>
+          </a>
+          <a
+            href="https://linkedin.com/"
+            target="_blank"
+            rel="noopener"
+            aria-label="LinkedIn"
+          >
+            <i class="bi bi-linkedin"></i>
+          </a>
+        </div>
+      </div>
+      <span class="scroll-cue" aria-hidden="true"></span>
+    </header>
 
-<!-- ============ NAVBAR ============ -->
-<nav class="navbar navbar-expand-lg fixed-top site-nav" id="nav">
-  <div class="container">
-    <a class="navbar-brand p-0" href="#home" aria-label="MH Mitun home"><span class="brand">M</span></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="row align-items-center justify-content-center g-4 g-lg-5">
+          <div class="col-md-4 col-lg-3 text-center">
+            <img
+              class="about-photo"
+              src="assets/Image/Md-Mahomodul-Hasan-Mitun.jpg"
+              alt="Portrait of MH Mitun"
+              onerror="
+                this.onerror = null;
+                this.src =
+                  'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 375%22><rect width=%22300%22 height=%22375%22 fill=%22%23dfe5ee%22/><circle cx=%22150%22 cy=%22140%22 r=%2260%22 fill=%22%23a9b4c6%22/><path d=%22M40 375c0-90 50-130 110-130s110 40 110 130z%22 fill=%22%23a9b4c6%22/></svg>';
+              "
+            />
+          </div>
+          <div class="col-md-7 col-lg-6">
+            <span class="hello-tag">HELLO</span>
+            <h2>I'm <strong class="fw-semibold">MH Mitun</strong></h2>
+            <div class="roles">
+              Digital Marketer | SEO | Meta Ads | Lead Generation | Brand Growth
+            </div>
+            <p>
+              Welcome to my portfolio! I'm Md. Mahamodul Hasan Mitun, a
+              full-stack digital marketing professional from Bangladesh with 5+
+              years of experience helping businesses build strong online brands
+              and drive real growth. I specialize in data-driven strategies that
+              boost visibility, generate quality leads and maximize ROI. From
+              Meta Ads and branding, to SEO and strategy, I help businesses
+              create a digital presence that delivers lasting results.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS & INFO ============ -->
+    <section class="section skills-wrap pt-0" id="skills">
+      <div class="container">
+        <h2 class="section-title">Skills &amp; Info</h2>
+        <p class="section-sub"></p>
+        <div class="row g-5">
+          <div class="col-lg-6">
+            <div class="skill">
+              <div class="label">
+                <span>Meta Ads &amp; Media Buying</span>
+                <span>95%</span>
+              </div>
+              <div class="track">
+                <div class="bar" data-w="95" style="background: #1f6feb"></div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <div class="label">
+                <span>Digital Marketing Strategy</span>
+                <span>92%</span>
+              </div>
+              <div class="track">
+                <div class="bar" data-w="92" style="background: #f0b429"></div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <div class="label">
+                <span>Lead Generation</span>
+                <span>90%</span>
+              </div>
+              <div class="track">
+                <div class="bar" data-w="90" style="background: #7ac142"></div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <div class="label">
+                <span>Facebook Marketing</span>
+                <span>94%</span>
+              </div>
+              <div class="track">
+                <div class="bar" data-w="94" style="background: #e5484d"></div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <div class="label">
+                <span>Social Media Marketing</span>
+                <span>90%</span>
+              </div>
+              <div class="track">
+                <div class="bar" data-w="90" style="background: #e03fa0"></div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <div class="label">
+                <span>Campaign Management</span>
+                <span>88%</span>
+              </div>
+              <div class="track">
+                <div class="bar" data-w="88" style="background: #8b3fd9"></div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <div class="label">
+                <span>E-commerce Marketing</span>
+                <span>85%</span>
+              </div>
+              <div class="track">
+                <div class="bar" data-w="85" style="background: #f08a24"></div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <div class="label">
+                <span>SEO &amp; Content Strategy</span>
+                <span>92%</span>
+              </div>
+              <div class="track">
+                <div class="bar" data-w="92" style="background: #12b5a6"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <table class="info-table">
+              <tr>
+                <th>Name</th>
+                <td>Md. Mahamodul Hasan Mitun</td>
+              </tr>
+              <tr>
+                <th>Profession</th>
+                <td>Digital Marketing &amp; Growth Specialist</td>
+              </tr>
+              <tr>
+                <th>Location</th>
+                <td>Dhaka, Bangladesh</td>
+              </tr>
+              <tr>
+                <th>Specialization</th>
+                <td>Meta Ads, Lead Generation &amp; Digital Strategy</td>
+              </tr>
+              <tr>
+                <th>Expertise</th>
+                <td>SEO, SEM, Social Media &amp; E-commerce Marketing</td>
+              </tr>
+              <tr>
+                <th>Blog</th>
+                <td>
+                  <a
+                    href="https://mhmitun.blogspot.com"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    mhmitun.blogspot.com
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <th>E-mail</th>
+                <td>
+                  <a href="mailto:contact.mhmitun@gmail.com"
+                    >contact.mhmitun@gmail.com</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <th>Freelancing</th>
+                <td><span class="badge-avail">Available for Projects</span></td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section services" id="services">
+      <div class="container">
+        <h2 class="section-title">What Do I Offer</h2>
+        <p class="section-sub">
+          Practical marketing services that help your business get found, get
+          leads and grow.
+        </p>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="service-card">
+              <i class="bi bi-facebook" style="color: #1877f2"></i>
+              <div>
+                <h3>Facebook Marketing</h3>
+                <p>
+                  Business page setup, post design, content writing, organic and
+                  paid marketing (Ads Manager).
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="service-card">
+              <i class="bi bi-instagram" style="color: #d6249f"></i>
+              <div>
+                <h3>Instagram Marketing</h3>
+                <p>
+                  Professional account setup, post design, content writing,
+                  organic marketing and paid marketing (Meta Ads).
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="service-card">
+              <i class="bi bi-vector-pen" style="color: #1c2230"></i>
+              <div>
+                <h3>Graphic Design</h3>
+                <p>
+                  Brand logo, cover design, social media post design, business
+                  card, brochure design etc.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="service-card">
+              <i class="bi bi-linkedin" style="color: #0a66c2"></i>
+              <div>
+                <h3>LinkedIn Marketing</h3>
+                <p>I can create professional LinkedIn account and setup.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="service-card">
+              <i class="bi bi-pinterest" style="color: #e60023"></i>
+              <div>
+                <h3>Pinterest Marketing</h3>
+                <p>I can create professional Pinterest account and setup.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="service-card">
+              <i class="bi bi-youtube" style="color: #ff0000"></i>
+              <div>
+                <h3>YouTube</h3>
+                <p>
+                  I can create, setup, optimize and manage your YouTube channel.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COUNTERS ============ -->
+    <section class="counters" id="counters">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-6 col-md-3">
+            <i class="bi bi-code-slash"></i>
+            <div class="num" data-count="121">0</div>
+            <div class="cap">Projects Completed</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <i class="bi bi-cup-hot"></i>
+            <div class="num" data-count="115">0</div>
+            <div class="cap">Happy Customers</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <i class="bi bi-phone"></i>
+            <div class="num" data-count="98">0</div>
+            <div class="cap">Tips</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <i class="bi bi-trophy"></i>
+            <div class="num" data-count="90">0</div>
+            <div class="cap">Awards</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PORTFOLIO ============ -->
+    <section class="section" id="portfolio">
+      <div class="container">
+        <h2 class="section-title">My Portfolio.</h2>
+        <p class="section-sub">
+          A creative agency that believes in the power of impactful digital
+          marketing ideas and great design to take your business one step
+          further.
+        </p>
+
+        <div class="filters" role="group" aria-label="Filter portfolio">
+          <button class="active" data-filter="all">All</button>
+          <button data-filter="seo">SEO</button>
+          <button data-filter="ads">Meta Ads</button>
+          <button data-filter="design">Design</button>
+        </div>
+
+        <div class="row g-4" id="works">
+          <div class="col-md-6 col-lg-4" data-cat="seo">
+            <div class="work">
+              <a
+                href="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"
+                class="glightbox"
+                data-gallery="portfolio"
+                data-glightbox="title: Search Engine Optimization; description: On-page, technical &amp; content SEO roadmap"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"
+                  class="thumb-img"
+                  alt="Search Engine Optimization"
+                />
+              </a>
+              <div class="meta">
+                <b>SEO Strategy</b>
+                <span>SEO</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4" data-cat="ads">
+            <div class="work">
+              <a
+                href="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80"
+                class="glightbox"
+                data-gallery="portfolio"
+                data-glightbox="title: Lead Generation Guide; description: Complete digital marketing funnel"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80"
+                  class="thumb-img"
+                  alt="Lead Generation Guide"
+                />
+              </a>
+              <div class="meta">
+                <b>Lead Funnel</b>
+                <span>Meta Ads</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4" data-cat="design">
+            <div class="work">
+              <a
+                href="https://images.unsplash.com/photo-1642480532034-362360552ccb?auto=format&fit=crop&w=1200&q=80"
+                class="glightbox"
+                data-gallery="portfolio"
+                data-glightbox="title: Brand Identity Kit; description: Logo, cover and social post set"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1642480532034-362360552ccb?auto=format&fit=crop&w=1200&q=80"
+                  class="thumb-img"
+                  alt="Brand Identity Kit"
+                />
+              </a>
+              <div class="meta">
+                <b>Branding</b>
+                <span>Design</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4" data-cat="ads">
+            <div class="work">
+              <a
+                href="assets/Image/meta_ads_campaign.png"
+                class="glightbox"
+                data-gallery="portfolio"
+                data-glightbox="title: E-commerce Ad Campaign; description: Catalog sales on Facebook &amp; Instagram"
+              >
+                <img
+                  src="assets/Image/meta_ads_campaign.png"
+                  class="thumb-img"
+                  alt="E-commerce Ad Campaign - Meta Ads Performance"
+                />
+              </a>
+              <div class="meta">
+                <b>Campaign</b>
+                <span>Meta Ads</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4" data-cat="seo">
+            <div class="work">
+              <a
+                href="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
+                class="glightbox"
+                data-gallery="portfolio"
+                data-glightbox="title: Keyword Research Report; description: Topic clusters and ranking plan"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
+                  class="thumb-img"
+                  alt="Keyword Research Report"
+                />
+              </a>
+              <div class="meta">
+                <b>Research</b>
+                <span>SEO</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4" data-cat="design">
+            <div class="work">
+              <a
+                href="https://images.unsplash.com/photo-1726066012749-f81bf4422d4e?auto=format&fit=crop&w=1200&q=80"
+                class="glightbox"
+                data-gallery="portfolio"
+                data-glightbox="title: Social Media Post Pack; description: 30-day content calendar visuals"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1726066012749-f81bf4422d4e?auto=format&fit=crop&w=1200&q=80"
+                  class="thumb-img"
+                  alt="Social Media Post Pack"
+                />
+              </a>
+              <div class="meta">
+                <b>Content</b>
+                <span>Design</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-5">
+          <a
+            class="btn btn-green"
+            href="https://mhmitun.blogspot.com"
+            target="_blank"
+            rel="noopener"
+          >
+            See More
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section testimonials" id="testimonial">
+      <div class="container">
+        <div
+          id="tCarousel"
+          class="carousel slide"
+          data-bs-ride="carousel"
+          data-bs-interval="5000"
+        >
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="avatar">A</div>
+              <blockquote>
+                “He is a good Digital Marketer and very professional.”
+              </blockquote>
+              <div class="who">Ayesha, Online Store Owner</div>
+            </div>
+            <<<<<<< HEAD ======= >>>>>>>
+            c0b8408d7824594518981a56d3a8eda8992f2d97
+            <div class="carousel-item">
+              <div class="avatar">R</div>
+              <blockquote>“He is an excellent Digital Marketer.”</blockquote>
+              <div class="who">Rahim, Agency Client</div>
+            </div>
+            <div class="carousel-item">
+              <div class="avatar">J</div>
+              <blockquote>
+                “Very friendly and excellent digital marketer. I recommend his
+                work.”
+              </blockquote>
+              <div class="who">James, Freelance Client</div>
+            </div>
+          </div>
+          <div class="carousel-indicators mb-0">
+            <button
+              type="button"
+              data-bs-target="#tCarousel"
+              data-bs-slide-to="0"
+              class="active"
+              aria-label="Slide 1"
+            ></button>
+            <button
+              type="button"
+              data-bs-target="#tCarousel"
+              data-bs-slide-to="1"
+              aria-label="Slide 2"
+            ></button>
+            <button
+              type="button"
+              data-bs-target="#tCarousel"
+              data-bs-slide-to="2"
+              aria-label="Slide 3"
+            ></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact">
+      <div class="container">
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="section-sub">Feel free to drop me a line to contact me</p>
+        <!-- Replace YOUR_FORM_ID with a free Formspree / Getform endpoint to receive messages by email -->
+        <form
+          class="contact-form"
+          id="contactForm"
+          action="https://formspree.io/f/YOUR_FORM_ID"
+          method="POST"
+          novalidate
+        >
+          <div class="mb-3">
+            <label for="name">Name*</label>
+            <input
+              type="text"
+              class="form-control"
+              id="name"
+              name="name"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="email">Email*</label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              name="email"
+              required
+            />
+          </div>
+
+          <div class="mb-4">
+            <label for="message">Message*</label>
+            <textarea
+              class="form-control"
+              id="message"
+              name="message"
+              rows="5"
+              required
+            ></textarea>
+          </div>
+          <div class="text-center">
+            <button type="submit" class="btn btn-send">Send</button>
+            <div id="formMsg" role="status"></div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+      <div class="container">
+        <div class="icons">
+          <a href="#home" aria-label="Back to top"
+            ><i class="bi bi-house"></i
+          ></a>
+          <a
+            href="https://maps.google.com/?q=Dhaka,Bangladesh"
+            target="_blank"
+            rel="noopener"
+            aria-label="Location"
+          >
+            <i class="bi bi-map"></i>
+          </a>
+          <a href="mailto:contact.mhmitun@gmail.com" aria-label="Email">
+            <i class="bi bi-envelope"></i>
+          </a>
+        </div>
+        <small
+          >&copy; <span id="year"></span> MH Mitun. All rights reserved.</small
+        >
+      </div>
+    </footer>
+
+    <button id="toTop" aria-label="Back to top">
+      <i class="bi bi-arrow-up"></i>
     </button>
-    <div class="collapse navbar-collapse justify-content-end" id="menu">
-      <ul class="navbar-nav">
-        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="#about">About Me</a></li>
-        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-        <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
-        <li class="nav-item"><a class="nav-link" href="#testimonial">Testimonial</a></li>
-        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-      </ul>
-    </div>
-  </div>
-</nav>
 
-<!-- ============ HERO ============ -->
-<header class="hero" id="home">
-  <!-- Replace this inline illustration with your own image: <img class="hero-art" src="images/hero.jpg" alt=""> -->
-  <svg class="hero-art" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <rect width="1200" height="700" fill="#e9eef5"/>
-    <g fill="#c9d6e6"><rect x="140" y="70" width="26" height="90"/><rect x="176" y="40" width="26" height="120"/><rect x="212" y="85" width="26" height="75"/><rect x="900" y="60" width="26" height="100"/><rect x="936" y="30" width="26" height="130"/><rect x="972" y="80" width="26" height="80"/></g>
-    <rect x="330" y="395" width="540" height="14" rx="4" fill="#1e2b4a"/>
-    <rect x="365" y="409" width="10" height="190" fill="#1e2b4a"/><rect x="825" y="409" width="10" height="190" fill="#1e2b4a"/>
-    <!-- person left -->
-    <circle cx="270" cy="240" r="38" fill="#7a4a34"/><path d="M232 232c4-34 70-40 76-4-20-14-52-14-76 4z" fill="#1b1b1b"/>
-    <path d="M225 290c10-24 70-24 80 0l12 120H213z" fill="#e0662f"/>
-    <rect x="248" y="410" width="18" height="170" fill="#3b5ba8"/><rect x="276" y="410" width="18" height="170" fill="#3b5ba8"/>
-    <!-- person center -->
-    <circle cx="600" cy="210" r="38" fill="#f0c8a5"/><path d="M560 200c6-44 82-44 84 6-20-18-56-22-84-6z" fill="#1a1a2e"/>
-    <path d="M555 262c14-26 76-26 90 0l8 134H547z" fill="#2fa59d"/>
-    <rect x="574" y="396" width="16" height="190" fill="#25354f"/><rect x="606" y="396" width="16" height="190" fill="#25354f"/>
-    <!-- person right -->
-    <circle cx="930" cy="250" r="36" fill="#b8764f"/><path d="M894 244c2-34 70-34 72 0-18-12-52-12-72 0z" fill="#161616"/>
-    <path d="M888 298c10-22 82-22 90 0l-8 112H896z" fill="#f2b138"/>
-    <rect x="905" y="410" width="18" height="170" fill="#3b5ba8"/><rect x="937" y="410" width="18" height="170" fill="#3b5ba8"/>
-    <!-- plant -->
-    <path d="M1090 600c-10-60-30-100-60-140 40 20 70 60 60 140z" fill="#2f8f5b"/><path d="M1090 600c10-70 40-110 80-140-10 50-30 100-80 140z" fill="#3fae72"/>
-    <rect x="1060" y="595" width="60" height="55" rx="6" fill="#1e2b4a"/>
-  </svg>
-
-  <div class="hero-content">
-    <p class="welcome">Welcome to My Portfolio</p>
-    <h1>I am <span class="typed-text" id="typed" aria-live="polite"></span></h1>
-    <div class="social">
-      <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-      <a href="https://plus.google.com/" target="_blank" rel="noopener" aria-label="Google"><i class="bi bi-google"></i></a>
-      <a href="https://pinterest.com/" target="_blank" rel="noopener" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
-      <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-    </div>
-  </div>
-  <span class="scroll-cue" aria-hidden="true"></span>
-</header>
-
-<!-- ============ ABOUT ============ -->
-<section class="section about" id="about">
-  <div class="container">
-    <div class="row align-items-center justify-content-center g-4 g-lg-5">
-      <div class="col-md-4 col-lg-3 text-center">
-        <!-- Put your photo at images/profile.jpg -->
-        <img class="about-photo" src="assets/Image/Md-Mahomodul-Hasan-Mitun.jpg" alt="Portrait of MH Mitun"
-             onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 375%22><rect width=%22300%22 height=%22375%22 fill=%22%23dfe5ee%22/><circle cx=%22150%22 cy=%22140%22 r=%2260%22 fill=%22%23a9b4c6%22/><path d=%22M40 375c0-90 50-130 110-130s110 40 110 130z%22 fill=%22%23a9b4c6%22/></svg>'">
-      </div>
-      <div class="col-md-7 col-lg-6">
-        <span class="hello-tag">HELLO</span>
-        <h2>I'm <strong class="fw-semibold">MH Mitun</strong></h2>
-        <div class="roles">Digital Marketer | SEO | Meta Ads | Lead Generation | Brand Growth</div>
-        <p>Welcome to my portfolio! I'm Md. Mahamodul Hasan Mitun, a full-stack digital marketing professional from Bangladesh with 5+ years of experience helping businesses build strong online brands and drive real growth. I specialize in data-driven strategies that boost visibility, generate quality leads and maximize ROI. From Meta Ads and branding, to SEO and strategy, I help businesses create a digital presence that delivers lasting results.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SKILLS & INFO ============ -->
-<section class="section skills-wrap pt-0" id="skills">
-  <div class="container">
-    <h2 class="section-title">Skills &amp; Info</h2>
-    <p class="section-sub"></p>
-    <div class="row g-5">
-      <div class="col-lg-6">
-        <div class="skill"><div class="label"><span>Meta Ads &amp; Media Buying</span><span>95%</span></div><div class="track"><div class="bar" data-w="95" style="background:#1f6feb"></div></div></div>
-        <div class="skill"><div class="label"><span>Digital Marketing Strategy</span><span>92%</span></div><div class="track"><div class="bar" data-w="92" style="background:#f0b429"></div></div></div>
-        <div class="skill"><div class="label"><span>Lead Generation</span><span>90%</span></div><div class="track"><div class="bar" data-w="90" style="background:#7ac142"></div></div></div>
-        <div class="skill"><div class="label"><span>Facebook Marketing</span><span>94%</span></div><div class="track"><div class="bar" data-w="94" style="background:#e5484d"></div></div></div>
-        <div class="skill"><div class="label"><span>Social Media Marketing</span><span>90%</span></div><div class="track"><div class="bar" data-w="90" style="background:#e03fa0"></div></div></div>
-        <div class="skill"><div class="label"><span>Campaign Management</span><span>88%</span></div><div class="track"><div class="bar" data-w="88" style="background:#8b3fd9"></div></div></div>
-        <div class="skill"><div class="label"><span>E-commerce Marketing</span><span>85%</span></div><div class="track"><div class="bar" data-w="85" style="background:#f08a24"></div></div></div>
-        <div class="skill"><div class="label"><span>SEO &amp; Content Strategy</span><span>92%</span></div><div class="track"><div class="bar" data-w="92" style="background:#12b5a6"></div></div></div>
-      </div>
-      <div class="col-lg-6">
-        <table class="info-table">
-          <tr><th>Name</th><td>Md. Mahamodul Hasan Mitun</td></tr>
-          <tr><th>Profession</th><td>Digital Marketing &amp; Growth Specialist</td></tr>
-          <tr><th>Location</th><td>Dhaka, Bangladesh</td></tr>
-          <tr><th>Specialization</th><td>Meta Ads, Lead Generation &amp; Digital Strategy</td></tr>
-          <tr><th>Expertise</th><td>SEO, SEM, Social Media &amp; E-commerce Marketing</td></tr>
-          <tr><th>Blog</th><td><a href="https://mhmitun.blogspot.com" target="_blank" rel="noopener">mhmitun.blogspot.com</a></td></tr>
-          <tr><th>E-mail</th><td><a href="mailto:contact.mhmitun@gmail.com">contact.mhmitun@gmail.com</a></td></tr>
-          <tr><th>Freelancing</th><td><span class="badge-avail">Available for Projects</span></td></tr>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SERVICES ============ -->
-<section class="section services" id="services">
-  <div class="container">
-    <h2 class="section-title">What Do I Offer</h2>
-    <p class="section-sub">Practical marketing services that help your business get found, get leads and grow.</p>
-    <div class="row g-4">
-      <div class="col-md-6 col-lg-4"><div class="service-card"><i class="bi bi-facebook" style="color:#1877f2"></i><div><h3>Facebook Marketing</h3><p>Business page setup, post design, content writing, organic and paid marketing (Ads Manager).</p></div></div></div>
-      <div class="col-md-6 col-lg-4"><div class="service-card"><i class="bi bi-instagram" style="color:#d6249f"></i><div><h3>Instagram Marketing</h3><p>Professional account setup, post design, content writing, organic marketing and paid marketing (Meta Ads).</p></div></div></div>
-      <div class="col-md-6 col-lg-4"><div class="service-card"><i class="bi bi-vector-pen" style="color:#1c2230"></i><div><h3>Graphic Design</h3><p>Brand logo, cover design, social media post design, business card, brochure design etc.</p></div></div></div>
-      <div class="col-md-6 col-lg-4"><div class="service-card"><i class="bi bi-linkedin" style="color:#0a66c2"></i><div><h3>LinkedIn Marketing</h3><p>I can create professional LinkedIn account and setup.</p></div></div></div>
-      <div class="col-md-6 col-lg-4"><div class="service-card"><i class="bi bi-pinterest" style="color:#e60023"></i><div><h3>Pinterest Marketing</h3><p>I can create professional Pinterest account and setup.</p></div></div></div>
-      <div class="col-md-6 col-lg-4"><div class="service-card"><i class="bi bi-youtube" style="color:#ff0000"></i><div><h3>YouTube</h3><p>I can create, setup, optimize and manage your YouTube channel.</p></div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ COUNTERS ============ -->
-<section class="counters" id="counters">
-  <div class="container">
-    <div class="row g-4">
-      <div class="col-6 col-md-3"><i class="bi bi-code-slash"></i><div class="num" data-count="121">0</div><div class="cap">Projects Completed</div></div>
-      <div class="col-6 col-md-3"><i class="bi bi-cup-hot"></i><div class="num" data-count="115">0</div><div class="cap">Happy Customers</div></div>
-      <div class="col-6 col-md-3"><i class="bi bi-phone"></i><div class="num" data-count="98">0</div><div class="cap">Tips</div></div>
-      <div class="col-6 col-md-3"><i class="bi bi-trophy"></i><div class="num" data-count="90">0</div><div class="cap">Awards</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PORTFOLIO ============ -->
-<section class="section" id="portfolio">
-  <div class="container">
-    <h2 class="section-title">My Portfolio.</h2>
-    <p class="section-sub">A creative agency that believes in the power of impactful digital marketing ideas and great design to take your business one step further.</p>
-
-    <div class="filters" role="group" aria-label="Filter portfolio">
-      <button class="active" data-filter="all">All</button>
-      <button data-filter="seo">SEO</button>
-      <button data-filter="ads">Meta Ads</button>
-      <button data-filter="design">Design</button>
-    </div>
-
-    <div class="row g-4" id="works">
-      <!-- Replace each .thumb with <img src="images/work-1.jpg" class="img-fluid" alt="..."> when you have project images -->
-      <div class="col-md-6 col-lg-4" data-cat="seo"><div class="work"><div class="thumb t1"><strong>Search Engine Optimization</strong><span>On-page, technical &amp; content SEO roadmap</span></div><div class="meta"><b>SEO Strategy</b><span>SEO</span></div></div></div>
-      <div class="col-md-6 col-lg-4" data-cat="ads"><div class="work"><div class="thumb t2"><strong>Lead Generation Guide</strong><span>Complete digital marketing funnel</span></div><div class="meta"><b>Lead Funnel</b><span>Meta Ads</span></div></div></div>
-      <div class="col-md-6 col-lg-4" data-cat="design"><div class="work"><div class="thumb t3"><strong>Brand Identity Kit</strong><span>Logo, cover and social post set</span></div><div class="meta"><b>Branding</b><span>Design</span></div></div></div>
-      <div class="col-md-6 col-lg-4" data-cat="ads"><div class="work"><div class="thumb t4"><strong>E-commerce Ad Campaign</strong><span>Catalog sales on Facebook &amp; Instagram</span></div><div class="meta"><b>Campaign</b><span>Meta Ads</span></div></div></div>
-      <div class="col-md-6 col-lg-4" data-cat="seo"><div class="work"><div class="thumb t5"><strong>Keyword Research Report</strong><span>Topic clusters and ranking plan</span></div><div class="meta"><b>Research</b><span>SEO</span></div></div></div>
-      <div class="col-md-6 col-lg-4" data-cat="design"><div class="work"><div class="thumb t6"><strong>Social Media Post Pack</strong><span>30-day content calendar visuals</span></div><div class="meta"><b>Content</b><span>Design</span></div></div></div>
-    </div>
-
-    <div class="text-center mt-5">
-      <a class="btn btn-green" href="https://mhmitun.blogspot.com" target="_blank" rel="noopener">See More</a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ TESTIMONIALS ============ -->
-<section class="section testimonials" id="testimonial">
-  <div class="container">
-    <div id="tCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
-      <div class="carousel-inner">
-        <div class="carousel-item active">
-          <div class="avatar">A</div>
-          <blockquote>“He is a good Digital Marketer and very professional.”</blockquote>
-          <div class="who">Ayesha, Online Store Owner</div>
-        </div>
-        <div class="carousel-item">
-          <div class="avatar">R</div>
-          <blockquote>“He is an excellent Digital Marketer.”</blockquote>
-          <div class="who">Rahim, Agency Client</div>
-        </div>
-        <div class="carousel-item">
-          <div class="avatar">J</div>
-          <blockquote>“Very friendly and excellent digital marketer. I recommend his work.”</blockquote>
-          <div class="who">James, Freelance Client</div>
-        </div>
-      </div>
-      <div class="carousel-indicators mb-0">
-        <button type="button" data-bs-target="#tCarousel" data-bs-slide-to="0" class="active" aria-label="Slide 1"></button>
-        <button type="button" data-bs-target="#tCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
-        <button type="button" data-bs-target="#tCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section class="section" id="contact">
-  <div class="container">
-    <h2 class="section-title">Get in Touch</h2>
-    <p class="section-sub">Feel free to drop me a line to contact me</p>
-    <!-- Replace YOUR_FORM_ID with a free Formspree / Getform endpoint to receive messages by email -->
-    <form class="contact-form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
-      <div class="mb-3"><label for="name">Name*</label><input type="text" class="form-control" id="name" name="name" required></div>
-      <div class="mb-3"><label for="email">Email*</label><input type="email" class="form-control" id="email" name="email" required></div>
-      <div class="mb-4"><label for="message">Message*</label><textarea class="form-control" id="message" name="message" rows="5" required></textarea></div>
-      <div class="text-center"><button type="submit" class="btn btn-send">Send</button><div id="formMsg" role="status"></div></div>
-    </form>
-  </div>
-</section>
-
-<!-- ============ FOOTER ============ -->
-<footer>
-  <div class="container">
-    <div class="icons">
-      <a href="#home" aria-label="Back to top"><i class="bi bi-house"></i></a>
-      <a href="https://maps.google.com/?q=Dhaka,Bangladesh" target="_blank" rel="noopener" aria-label="Location"><i class="bi bi-map"></i></a>
-      <a href="mailto:contact.mhmitun@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
-    </div>
-    <small>&copy; <span id="year"></span> MH Mitun. All rights reserved.</small>
-  </div>
-</footer>
-
-<button id="toTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="./assets/js/index.js"></script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+    <script src="./assets/js/index.js"></script>
+  </body>
 </html>
