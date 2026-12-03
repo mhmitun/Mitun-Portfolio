@@ -1,89 +1,202 @@
-
-(function(){
-  const $ = (s,c=document)=>c.querySelector(s), $$ = (s,c=document)=>[...c.querySelectorAll(s)];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function () {
+  const $ = (selector, context = document) => context.querySelector(selector);
+  const $$ = (selector, context = document) => [...context.querySelectorAll(selector)];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Footer year */
   $('#year').textContent = new Date().getFullYear();
 
   /* Navbar background + back-to-top + active link */
-  const nav = $('#nav'), toTop = $('#toTop');
-  const links = $$('.site-nav .nav-link');
-  const sections = links.map(l => $(l.getAttribute('href')));
-  function onScroll(){
-    const y = window.scrollY;
-    nav.classList.toggle('scrolled', y > 60);
-    toTop.classList.toggle('show', y > 500);
+  const nav = $('#nav');
+  const toTop = $('#toTop');
+  const navLinks = $$('.site-nav .nav-link');
+  const sections = navLinks.map((link) => $(link.getAttribute('href')));
+
+  function onScroll() {
+    const scrollY = window.scrollY;
+    nav.classList.toggle('scrolled', scrollY > 60);
+    toTop.classList.toggle('show', scrollY > 500);
+
     let current = 0;
-    sections.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top <= 120) current = i; });
-    links.forEach((l,i)=>l.classList.toggle('active', i===current));
+    sections.forEach((section, index) => {
+      if (section && section.getBoundingClientRect().top <= 120) {
+        current = index;
+      }
+    });
+
+    navLinks.forEach((link, index) => {
+      link.classList.toggle('active', index === current);
+    });
   }
-  addEventListener('scroll', onScroll, {passive:true}); onScroll();
-  toTop.addEventListener('click', ()=>scrollTo({top:0,behavior: reduce?'auto':'smooth'}));
+
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  toTop.addEventListener('click', () => {
+    scrollTo({
+      top: 0,
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    });
+  });
 
   /* Close mobile menu after clicking a link */
-  $$('.site-nav .nav-link').forEach(l=>l.addEventListener('click',()=>{
-    const m = $('#menu'); if(m.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(m).hide();
-  }));
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      const menu = $('#menu');
+      if (menu.classList.contains('show')) {
+        bootstrap.Collapse.getOrCreateInstance(menu).hide();
+      }
+    });
+  });
 
   /* Typing effect in hero */
-  const words = ['MH Mitun','a Digital Marketer','an SEO Expert','a Meta Ads Specialist'];
-  const el = $('#typed');
-  if(reduce){ el.textContent = words[0]; el.style.animation='none'; }
-  else {
-    let w=0,c=0,del=false;
-    (function tick(){
-      const word = words[w];
-      el.textContent = word.slice(0,c);
-      if(!del && c===word.length){ del=true; return setTimeout(tick,1600); }
-      if(del && c===0){ del=false; w=(w+1)%words.length; }
-      c += del ? -1 : 1;
-      setTimeout(tick, del ? 40 : 90);
+  const words = [
+    'MH Mitun',
+    'a Digital Marketer',
+    'an SEO Expert',
+    'a Meta Ads Specialist',
+  ];
+  const typedEl = $('#typed');
+
+  if (reduceMotion) {
+    typedEl.textContent = words[0];
+    typedEl.style.animation = 'none';
+  } else {
+    let wordIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    (function tick() {
+      const currentWord = words[wordIndex];
+      typedEl.textContent = currentWord.slice(0, charIndex);
+
+      if (!isDeleting && charIndex === currentWord.length) {
+        isDeleting = true;
+        return setTimeout(tick, 1600);
+      }
+
+      if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+      }
+
+      charIndex += isDeleting ? -1 : 1;
+      setTimeout(tick, isDeleting ? 40 : 90);
     })();
   }
 
   /* Skill bars + counters when visible */
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(!e.isIntersecting) return;
-      const t = e.target;
-      if(t.id==='skills') $$('.bar',t).forEach(b=>b.style.width=b.dataset.w+'%');
-      if(t.id==='counters') $$('[data-count]',t).forEach(n=>{
-        const end=+n.dataset.count, dur=reduce?0:1400, t0=performance.now();
-        (function step(now){
-          const p = dur ? Math.min((now-t0)/dur,1) : 1;
-          n.textContent = Math.round(end*(1-Math.pow(1-p,3)));
-          if(p<1) requestAnimationFrame(step);
-        })(t0);
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        const target = entry.target;
+
+        if (target.id === 'skills') {
+          $$('.bar', target).forEach((bar) => {
+            bar.style.width = `${bar.dataset.w}%`;
+          });
+        }
+
+        if (target.id === 'counters') {
+          $$('[data-count]', target).forEach((counter) => {
+            const endValue = +counter.dataset.count;
+            const duration = reduceMotion ? 0 : 1400;
+            const startTime = performance.now();
+
+            (function step(now) {
+              const progress = duration ? Math.min((now - startTime) / duration, 1) : 1;
+              counter.textContent = Math.round(endValue * (1 - Math.pow(1 - progress, 3)));
+              if (progress < 1) {
+                requestAnimationFrame(step);
+              }
+            })(startTime);
+          });
+        }
+
+        observer.unobserve(target);
       });
-      io.unobserve(t);
-    });
-  },{threshold:.25});
-  io.observe($('#skills')); io.observe($('#counters'));
+    },
+    { threshold: 0.25 }
+  );
+
+  observer.observe($('#skills'));
+  observer.observe($('#counters'));
 
   /* Portfolio filter */
-  $$('.filters button').forEach(btn=>btn.addEventListener('click',()=>{
-    $$('.filters button').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    const f = btn.dataset.filter;
-    $$('#works > div').forEach(item=>{
-      item.style.display = (f==='all' || item.dataset.cat===f) ? '' : 'none';
+  const filterButtons = $$('.filters button');
+  const portfolioItems = $$('#works > div');
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      filterButtons.forEach((btn) => btn.classList.remove('active'));
+      button.classList.add('active');
+
+      const filter = button.dataset.filter;
+      let visibleIndex = 0;
+
+      portfolioItems.forEach((item) => {
+        const matches = filter === 'all' || item.dataset.cat === filter;
+        item.classList.remove('is-animating');
+        item.style.animationDelay = '';
+
+        if (matches) {
+          item.style.display = '';
+          if (!reduceMotion) {
+            void item.offsetWidth;
+            item.style.animationDelay = `${visibleIndex * 60}ms`;
+            item.classList.add('is-animating');
+          }
+          visibleIndex += 1;
+        } else {
+          item.style.display = 'none';
+        }
+      });
     });
-  }));
+  });
+
+  /* Portfolio lightbox */
+  if (typeof GLightbox === 'function') {
+    GLightbox({
+      selector: '.glightbox',
+      touchNavigation: true,
+      loop: true,
+    });
+  }
 
   /* Contact form (AJAX; falls back gracefully) */
-  const form = $('#contactForm'), msg = $('#formMsg');
-  form.addEventListener('submit', async e=>{
-    e.preventDefault();
-    if(!form.checkValidity()){ msg.className='text-danger'; msg.textContent='Please fill in your name, a valid email and a message.'; return; }
-    msg.className='text-muted'; msg.textContent='Sending...';
-    try{
-      const r = await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
-      if(!r.ok) throw 0;
-      form.reset(); msg.className='text-success'; msg.textContent='Thanks! Your message has been sent.';
-    }catch(_){
-      msg.className='text-danger';
-      msg.innerHTML='Could not send. Email me directly at <a href="mailto:contact.mhmitun@gmail.com">contact.mhmitun@gmail.com</a>.';
+  const form = $('#contactForm');
+  const formMsg = $('#formMsg');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+      formMsg.className = 'text-danger';
+      formMsg.textContent = 'Please fill in your name, a valid email and a message.';
+      return;
+    }
+
+    formMsg.className = 'text-muted';
+    formMsg.textContent = 'Sending...';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+
+      if (!response.ok) throw new Error('Request failed');
+
+      form.reset();
+      formMsg.className = 'text-success';
+      formMsg.textContent = 'Thanks! Your message has been sent.';
+    } catch (_) {
+      formMsg.className = 'text-danger';
+      formMsg.innerHTML =
+        'Could not send. Email me directly at <a href="mailto:contact.mhmitun@gmail.com">contact.mhmitun@gmail.com</a>.';
     }
   });
 })();

@@ -543,6 +543,16 @@ img {
   padding: 1.4rem;
   color: #fff;
 }
+.work .glightbox {
+  display: block;
+  text-decoration: none;
+}
+.work .thumb-img {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  display: block;
+}
 .work .thumb strong {
   font-size: clamp(1.15rem, 2vw, 1.4rem);
   line-height: 1.2;
@@ -575,6 +585,19 @@ img {
 }
 .work.hide {
   display: none;
+}
+@keyframes portfolioFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+#works > div.is-animating {
+  animation: portfolioFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .t1 {
   background: linear-gradient(135deg, #0b6b4f, #14a37a);
@@ -790,7 +813,8 @@ footer small {
     scroll-behavior: auto;
   }
   .typed-text,
-  .scroll-cue::after {
+  .scroll-cue::after,
+  #works > div.is-animating {
     animation: none;
   }
   .skill .bar,
